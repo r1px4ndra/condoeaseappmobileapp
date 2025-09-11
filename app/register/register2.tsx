@@ -92,7 +92,7 @@ export default function Register2() {
       <Text style={styles.label}>Email</Text>
       <TextInput
         style={styles.input}
-        placeholder="email@example.com"
+        placeholder="Enter your email"
         placeholderTextColor="#A9A9A9"
         value={emailInput}
         onChangeText={setEmailInput}
@@ -129,7 +129,7 @@ export default function Register2() {
       <View style={styles.passwordContainer}>
         <TextInput
           style={styles.passwordInput}
-          placeholder="Enter Password"
+          placeholder="Enter your password"
           placeholderTextColor="#A9A9A9"
           secureTextEntry={!passwordVisible}
           value={password}

@@ -58,7 +58,7 @@ export default function Login2() {
                <Text style={styles.label}>Email</Text>
                <TextInput
                     style={styles.input}
-                    placeholder="email@email.com"
+                    placeholder="Enter your email"
                     placeholderTextColor="#A9A9A9"
                     value={email}
                     onChangeText={setEmail} // Allow editing
@@ -69,7 +69,7 @@ export default function Login2() {
                <View style={styles.passwordContainer}>
                     <TextInput
                          style={styles.passwordInput}
-                         placeholder="Password"
+                         placeholder="Enter your password"
                          placeholderTextColor="#A9A9A9"
                          secureTextEntry={!passwordVisible}
                          value={password}

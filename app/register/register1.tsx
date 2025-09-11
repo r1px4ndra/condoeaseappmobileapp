@@ -1,8 +1,11 @@
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Image, StyleSheet, Text, TextInput, TouchableOpacity, View, Alert } from "react-native";
 import { router } from "expo-router";
+import {  GoogleSignin  } from '@react-native-google-signin/google-signin';
+import auth from '@react-native-firebase/auth';
+
 
 type RootStackParamList = {
   "register/register2": { email: string };
@@ -10,8 +13,34 @@ type RootStackParamList = {
 };
 
 export default function Register1() {
+  useEffect(() => {
+    GoogleSignin.configure({
+      webClientId: '15425903576-vt3t9bhj4crvm3kib1jk8qfv92kdiiju.apps.googleusercontent.com',
+    });
+  }, []);
   const [email, setEmail] = useState("");
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+
+  const loginWithGoogle = async () => {
+    try {
+      const result = await GoogleSignin.signIn();
+
+      // TS knows `result` is a SignInResponse, so we cast:
+      const idToken = (result as unknown as { idToken?: string }).idToken;
+
+      if (!idToken) {
+        Alert.alert("Google Sign-In failed", "No ID token returned.");
+        return;
+      }
+
+      const googleCredential = auth.GoogleAuthProvider.credential(idToken);
+      await auth().signInWithCredential(googleCredential);
+    } catch (error) {
+      console.error("Google Sign-In Error:", error);
+      Alert.alert("Authentication Error", "Unable to sign in with Google.");
+    }
+  };
+
 
   const validateEmail = () => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -41,7 +70,7 @@ export default function Register1() {
       <Text style={styles.label}>Email</Text>
       <TextInput
         style={styles.input}
-        placeholder="email@email.com"
+        placeholder="Enter your email"
         placeholderTextColor="#A9A9A9"
         value={email}
         onChangeText={setEmail}
@@ -63,7 +92,7 @@ export default function Register1() {
       </View>
 
       {/* Social Media Buttons */}
-      <TouchableOpacity style={styles.socialButton}>
+      <TouchableOpacity style={styles.socialButton} onPress={loginWithGoogle}>
         <Image
           source={require("../../assets/images/google_icon.png")}
           style={styles.socialIcon}
