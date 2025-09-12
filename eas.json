@@ -18,11 +18,9 @@
       },
       "env": {
         "NODE_ENV": "production"
-    },
-    "node": {
-      "npm": "install"
+      },
+      "node": "18.0.0"
     }
-  }
   },
   "submit": {
     "production": {}
