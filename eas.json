@@ -12,8 +12,17 @@
       "distribution": "internal"
     },
     "production": {
-      "autoIncrement": true
+      "autoIncrement": true,
+      "cache": {
+        "disabled": false
+      },
+      "env": {
+        "NODE_ENV": "production"
+    },
+    "node": {
+      "npm": "install"
     }
+  }
   },
   "submit": {
     "production": {}

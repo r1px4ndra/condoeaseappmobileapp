@@ -1,5 +1,6 @@
 {
   "expo": {
+    "owner": "ripxandra",
     "name": "condoease-mobile",
     "slug": "condoease-mobile",
     "version": "1.0.0",
