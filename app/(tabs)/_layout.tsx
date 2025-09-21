@@ -7,6 +7,7 @@ import { IconSymbol } from '@/components/ui/IconSymbol';
 import TabBarBackground from '@/components/ui/TabBarBackground';
 import { Colors } from '@/constants/Colors';
 import { useColorScheme } from '@/hooks/useColorScheme';
+import { blue } from 'react-native-reanimated/lib/typescript/Colors';
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
@@ -18,33 +19,39 @@ export default function TabLayout() {
         headerShown: false,
         tabBarButton: HapticTab,
         tabBarBackground: TabBarBackground,
-        tabBarStyle: Platform.select({
-          ios: {
-            // Use a transparent background on iOS to show the blur effect
-            position: 'absolute',
-          },
-          default: {},
-        }),
+        tabBarStyle: {
+        backgroundColor: '#1D2B57',
+        paddingTop: 10,
+        height: 80,
+        position: 'absolute',
+      }
       }}>
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
+          title: '',
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="bills"
         options={{
-          title: 'Billing',
+          title: '',
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="credit-card.fill" color={color} />,
         }}
       />
       <Tabs.Screen
         name="maintenance"
         options={{
-          title: 'Maintenance',
+          title: '',
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="wrench.fill" color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="messaging"
+        options={{
+          title: '',
+          tabBarIcon: ({ color }) => <IconSymbol size={28} name="message.fill" color={color} />,
         }}
       />
     </Tabs>

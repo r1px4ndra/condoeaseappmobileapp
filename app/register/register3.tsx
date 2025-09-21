@@ -22,7 +22,7 @@ export default function Register3() {
       {/* Verification Section */}
       <Text style={styles.title}>Verify your email</Text>
       <Text style={styles.description}>
-        An email has been sent to t********l@gmail.com with a confirmation code.
+        An email has been sent with a confirmation code.
       </Text>
 
       {/* Verification Code Input */}

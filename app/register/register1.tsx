@@ -41,7 +41,7 @@ export default function Register1() {
       <Text style={styles.label}>Email</Text>
       <TextInput
         style={styles.input}
-        placeholder="email@email.com"
+        placeholder="Enter your email"
         placeholderTextColor="#A9A9A9"
         value={email}
         onChangeText={setEmail}

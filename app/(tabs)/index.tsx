@@ -1,8 +1,10 @@
 import { IconSymbol } from "@/components/ui/IconSymbol";
 import React from "react";
+import { useRouter } from "expo-router";
 import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-export default function TenantDashboard() {
+export default function Index() {
+  const router = useRouter();
   return (
     <View style={styles.container}>
       {/* Header */}
@@ -29,7 +31,7 @@ export default function TenantDashboard() {
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Announcements</Text>
           <View style={styles.card}>
-            <Text style={styles.cardTitle}>!! Announcement Header !!</Text>
+            <Text style={styles.cardTitle}>Announcement Header !!</Text>
             <Text style={styles.cardDescription}>
               Announcement description: Lorem ipsum dolor sit amet, consectetur adipiscing elit...
             </Text>
@@ -39,29 +41,37 @@ export default function TenantDashboard() {
         {/* Payment and Billing */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Payment and Billing</Text>
-          <View style={styles.card}>
-            <Text style={styles.cardTitle}>Balance</Text>
-            <Text style={styles.cardSubtitle}>as of MM/DD/YYYY</Text>
-            <Text style={styles.cardValue}>-123,456.78</Text>
-          </View>
-          <View style={styles.card}>
-            <Text style={styles.cardTitle}>Dues</Text>
-            <Text style={styles.cardSubtitle}>as of MM/DD/YYYY</Text>
-            <Text style={styles.cardValue}>6,543.21</Text>
-          </View>
+          <TouchableOpacity onPress={() => router.push("/bills")}>
+            <View style={styles.card}>
+              <Text style={styles.cardTitle}>Balance</Text>
+              <Text style={styles.cardSubtitle}>as of MM/DD/YYYY</Text>
+              <Text style={styles.cardValue}>-123,456.78</Text>
+            </View>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => router.push("/bills")}>
+            <View style={styles.card}>
+              <Text style={styles.cardTitle}>Dues</Text>
+              <Text style={styles.cardSubtitle}>as of MM/DD/YYYY</Text>
+              <Text style={styles.cardValue}>6,543.21</Text>
+            </View>
+          </TouchableOpacity>
         </View>
 
         {/* Maintenance Information */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Maintenance Information</Text>
-          <View style={styles.card}>
-            <Text style={styles.cardTitle}>Request Maintenance</Text>
-            <Text style={styles.cardDescription}>Submit a maintenance request form</Text>
-          </View>
-          <View style={styles.card}>
-            <Text style={styles.cardTitle}>Maintenance Status</Text>
-            <Text style={styles.cardDescription}>No ongoing maintenance request</Text>
-          </View>
+          <TouchableOpacity onPress={() => router.push("/maintenance")}>
+            <View style={styles.card}>
+              <Text style={styles.cardTitle}>Request Maintenance</Text>
+              <Text style={styles.cardDescription}>Submit a maintenance request form</Text>
+            </View>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => router.push("/maintenance")}>
+            <View style={styles.card}>
+              <Text style={styles.cardTitle}>Maintenance Status</Text>
+              <Text style={styles.cardDescription}>No ongoing maintenance request</Text>
+            </View>
+          </TouchableOpacity>
         </View>
 
         {/* Unit Information */}
@@ -87,13 +97,14 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#FFFFFF",
+    paddingBottom: 50,
   },
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     paddingHorizontal: 20,
-    paddingVertical: 10,
+    paddingTop: 40,
     backgroundColor: "#FFFFFF",
     borderBottomWidth: 1,
     borderBottomColor: "#E0E0E0",
@@ -102,8 +113,8 @@ const styles = StyleSheet.create({
     padding: 10,
   },
   logo: {
-    width: 120,
-    height: 40,
+    width: 200,
+    height: 50,
   },
   profileButton: {
     padding: 10,
@@ -127,7 +138,7 @@ const styles = StyleSheet.create({
   },
   card: {
     borderWidth: 1,
-    borderColor: "#A9A9A9",
+    borderColor: "#8FAF8B",
     borderRadius: 5,
     padding: 10,
     marginBottom: 10,
@@ -135,18 +146,19 @@ const styles = StyleSheet.create({
   cardTitle: {
     fontSize: 14,
     fontWeight: "bold",
+    color: "#333333",
   },
   cardSubtitle: {
     fontSize: 12,
-    color: "#A9A9A9",
+    color: "#333333",
   },
   cardValue: {
     fontSize: 20,
     fontWeight: "bold",
-    color: "#000000",
+    color: "#333333",
   },
   cardDescription: {
     fontSize: 12,
-    color: "#000000",
+    color: "#333333",
   },
 });

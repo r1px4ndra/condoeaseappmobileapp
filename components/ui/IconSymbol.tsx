@@ -7,9 +7,11 @@ import { OpaqueColorValue, type StyleProp, type TextStyle } from 'react-native';
 
 type CustomSymbolNames =
   | 'house.fill'
+  | 'message.fill'
   | 'paperplane.fill'
   | 'chevron.left.forwardslash.chevron.right'
   | 'chevron.right'
+  | 'chevron.left'
   | 'credit-card.fill'
   | 'wrench.fill'
   | 'person.circle'
@@ -31,7 +33,9 @@ const MAPPING: Partial<IconMapping> = {
   'credit-card.fill': 'credit-card', // Maps to Material Icons for money-related symbols
   'wrench.fill': 'build', // Maps to Material Icons for tools/maintenance
   'person.circle': 'person', // Maps to Material Icons for profile/user
-  'menucard.fill': 'menu', // Maps to Material Icons for menu
+  'menucard.fill': 'menu',
+  'message.fill': 'message', // Maps to Material Icons for menu
+  'chevron.left': 'chevron-left',
 };
 
 /**

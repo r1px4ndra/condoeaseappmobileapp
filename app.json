@@ -37,6 +37,12 @@
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "bf7ac4fd-dd39-477d-b27a-f67dd906ce5c"
+      }
     }
   }
 }
